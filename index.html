@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F4EDE0">
+  <title>Мои смены</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="head">
+      <button class="nav" id="prev" aria-label="Предыдущий месяц">‹</button>
+      <h1 id="monthTitle">Месяц</h1>
+      <button class="nav" id="next" aria-label="Следующий месяц">›</button>
+    </header>
+
+    <section class="cal">
+      <div class="dow" id="dow"></div>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <section class="sum">
+      <div class="cards">
+        <div class="card"><span class="num" id="sCount">0</span><span class="lbl">смен</span></div>
+        <div class="card"><span class="num" id="sHours">0</span><span class="lbl">часов</span></div>
+      </div>
+      <div class="rows">
+        <div class="row"><span>По сменам</span><b id="sShift">0 ₽</b></div>
+        <div class="row"><span>По допам</span><b id="sExtra">0 ₽</b></div>
+        <div class="row total"><span>Итого</span><b id="sTotal">0 ₽</b></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="overlay" id="overlay" hidden>
+    <form class="sheet" id="form" autocomplete="off">
+      <div class="sheet-head">
+        <h2 id="sheetTitle">Смена</h2>
+        <button type="button" class="x" id="close" aria-label="Закрыть">×</button>
+      </div>
+
+      <div class="sheet-body">
+        <label class="field">
+          <span>Ставка за смену (11 ч)</span>
+          <input type="number" id="rate" inputmode="decimal" min="0" step="any" placeholder="0" required>
+        </label>
+
+        <div class="two">
+          <label class="field"><span>С</span><input type="time" id="start" value="08:00" required></label>
+          <label class="field"><span>До</span><input type="time" id="end" value="19:00" required></label>
+        </div>
+
+        <div class="preview" id="preview"></div>
+
+        <label class="switch">
+          <input type="checkbox" id="extrasOn">
+          <i></i><span>Допы</span>
+        </label>
+
+        <div class="extras" id="extras" hidden>
+          <label class="chk"><input type="checkbox" id="hoursOn"><span>Часы</span></label>
+          <div class="sub" id="hoursBox" hidden>
+            <label class="field"><span>Доп. часов</span>
+              <input type="number" id="hours" inputmode="decimal" min="0" step="any" placeholder="0"></label>
+          </div>
+
+          <label class="chk"><input type="checkbox" id="pblOn"><span>Пики PBL</span></label>
+          <div class="sub" id="pblBox" hidden>
+            <label class="field"><span>Количество пиков</span>
+              <input type="number" id="picks" inputmode="numeric" min="0" step="1" placeholder="0"></label>
+            <div class="two">
+              <label class="chk"><input type="checkbox" id="outsource" checked><span>Аутсорс ×11</span></label>
+              <label class="chk"><input type="checkbox" id="staff"><span>Штат ×6</span></label>
+            </div>
+          </div>
+
+          <label class="chk"><input type="checkbox" id="bonusOn"><span>Премия</span></label>
+          <div class="sub" id="bonusBox" hidden>
+            <label class="field"><span>Сумма премии</span>
+              <input type="number" id="bonus" inputmode="decimal" min="0" step="any" placeholder="0"></label>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn ghost" id="del" hidden>Удалить</button>
+        <button type="submit" class="btn">Сохранить</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
